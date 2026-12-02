@@ -238,7 +238,7 @@ open class OpenApiGeneratorTask : DefaultTask() {
 	}
 
 	private fun prettifyJson(response: String): String {
-		val gson = GsonBuilder().setPrettyPrinting().serializeNulls().create()
+		val gson = GsonBuilder().setPrettyPrinting().serializeNulls().disableHtmlEscaping().create()
 		try {
 			val googleJsonObject = gson.fromJson(response, JsonObject::class.java)
 			return gson.toJson(googleJsonObject)
