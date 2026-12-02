@@ -1,7 +1,7 @@
 plugins {
 	`java-gradle-plugin`
 	id("com.gradle.plugin-publish") version "2.2.1"
-	id("org.sonarqube") version "7.5.0.8588"
+	id("org.sonarqube") version "7.6.0.18749"
 	kotlin("jvm") version "1.8.20"
 	`maven-publish`
 	id("io.github.ben-manes.versions") version "0.67.0"
@@ -58,7 +58,7 @@ dependencies {
 	implementation("org.awaitility:awaitility-kotlin:4.2.2")
 
 	testImplementation(gradleTestKit())
-	testImplementation(platform("org.junit:junit-bom:5.14.4"))
+	testImplementation(platform("org.junit:junit-bom:5.14.5"))
 	testImplementation("org.junit.jupiter:junit-jupiter")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 	testImplementation("com.beust:klaxon:5.5")
