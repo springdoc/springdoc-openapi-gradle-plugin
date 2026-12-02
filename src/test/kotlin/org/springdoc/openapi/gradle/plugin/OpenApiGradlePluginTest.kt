@@ -484,6 +484,28 @@ class OpenApiGradlePluginTest {
 	}
 
 	@Test
+	fun `not html-escaping special characters in the api docs`() {
+		buildFile.writeText(
+			"""$baseBuildGradle
+            bootRun {
+                args = ["--spring.profiles.active=html-characters"]
+            }
+            openApi {
+                apiDocsUrl = "http://localhost:8080/html-characters-api-docs"
+            }
+        """.trimMargin()
+		)
+
+		assertEquals(TaskOutcome.SUCCESS, openApiDocsTask(runTheBuild()).outcome)
+		val rawJson = File(projectBuildDir, DEFAULT_OPEN_API_FILE_NAME).readText()
+		assertTrue(rawJson.contains("a=b <c> & d"))
+		assertFalse(rawJson.contains("\\u003d"))
+		assertFalse(rawJson.contains("\\u003c"))
+		assertFalse(rawJson.contains("\\u003e"))
+		assertFalse(rawJson.contains("\\u0026"))
+	}
+
+	@Test
 	fun `applying the plugin from a script plugin`() {
 		// The script plugin loads this plugin (and its own Spring Boot plugin classes) in a separate classloader
 		val pluginClasspath = GradleRunner.create().withPluginClasspath().pluginClasspath
